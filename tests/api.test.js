@@ -1,0 +1,2 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const {createServer}=require('../demo-api/server');
+test('local API contracts',async t=>{const s=createServer();await new Promise(r=>s.listen(0,'127.0.0.1',r));t.after(()=>s.close());const base='http://127.0.0.1:'+s.address().port;for(const [path,status] of [['/health',200],['/products',200],['/products/999',404],['/orders',401],['/missing',404]])await t.test(path,async()=>assert.equal((await fetch(base+path)).status,status));});

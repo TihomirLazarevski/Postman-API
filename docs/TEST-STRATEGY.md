@@ -1,0 +1,2 @@
+# Test strategy
+Run local API contract tests first, then the entire collection in three data iterations. Login precedes authorized requests; each iteration refreshes the synthetic token. Check status, JSON content type and latency for every request; selected requests also check schema or business values. Exit gate: zero assertion failures. Review reports and investigate failures before release. No production credentials or external target required.

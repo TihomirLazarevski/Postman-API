@@ -1,0 +1,14 @@
+[
+  {
+    "term": "hammer",
+    "expectedCount": 1
+  },
+  {
+    "term": "saw",
+    "expectedCount": 1
+  },
+  {
+    "term": "nonexistent",
+    "expectedCount": 0
+  }
+]
